@@ -2,33 +2,42 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>School Management System Demo</title>
+    <title>SchoolMS – School Management System (Demo)</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="./css/style.css">
     <script defer src="./js/data.js"></script>
+    <script defer src="./js/modules.js"></script>
+    <script defer src="./js/ui.js"></script>
+    <script defer src="./js/pages.js"></script>
     <script defer src="./js/app.js"></script>
 </head>
 <body>
+    <a class="skip-link" href="#mainContent">Skip to content</a>
     <header class="header">
-        <button class="menu-toggle" aria-label="Toggle menu" aria-controls="sidebar" aria-expanded="false">
-            ☰
-        </button>
-        <h1 class="logo">SchoolMS</h1>
-        <nav class="header-nav">
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-controls="sidebar" aria-expanded="false">☰</button>
+        <a class="logo" href="#/home">SchoolMS</a>
+        <nav class="header-nav" aria-label="Site">
+            <a href="#/home" class="nav-link">Home</a>
+            <a href="#/pricing" class="nav-link">Pricing</a>
             <a href="#/login" class="nav-link">Login</a>
             <a href="#/signup" class="nav-link">Sign Up</a>
-            <button id="dynamicBtn" class="btn-primary">Do you want to make this DYNAMIC?</button>
+            <a href="#/dynamic" class="btn-primary" id="dynamicBtn">Do you want to make this DYNAMIC?</a>
         </nav>
     </header>
 
-    <aside id="sidebar" class="sidebar" aria-label="Main navigation">
-        <nav class="nav-list" id="navList"></nav>
-    </aside>
-
-    <main id="mainContent" class="main" tabindex="-1"></main>
+    <div class="layout">
+        <aside id="sidebar" class="sidebar" aria-label="Main navigation">
+            <nav class="nav-list" id="navList"></nav>
+        </aside>
+        <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+        <main id="mainContent" class="main" tabindex="-1"></main>
+    </div>
 
     <footer class="footer">
-        <p>&copy; 2026 SchoolMS Demo – All rights reserved.</p>
+        <p>SchoolMS demo – data is stored only in your browser. &copy; 2026</p>
     </footer>
+
+    <div id="toastHost" class="toast-host" aria-live="polite"></div>
+    <div id="modalHost"></div>
 </body>
 </html>
