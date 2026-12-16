@@ -30,8 +30,21 @@ function loadData() {
     }
 }
 function saveData() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(DB)); }
-    catch (e) { toast('Could not save data: storage is full or blocked.', 'error'); }
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(DB));
+        updateSaveStatus(true);
+    } catch (e) {
+        updateSaveStatus(false);
+        toast('Could not save data: storage is full or blocked.', 'error');
+    }
+}
+/* Small header chip so the user always sees that data was saved. */
+function updateSaveStatus(ok) {
+    const el = document.getElementById('saveStatus');
+    if (!el) return; /* header not built yet during first load */
+    const time = new Date().toLocaleTimeString();
+    el.textContent = ok ? 'Saved ' + time : 'Save failed';
+    el.classList.toggle('error', !ok);
 }
 
 function seedSampleData() {
