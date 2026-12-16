@@ -1,2 +1,5 @@
-# codeaibc-mubashir418555-my-first-project
-My first project by Munashir Sanjrani
+# My first project
+
+Built by **Munashir Sanjrani** with CodeAIBC Studio.
+
+Live website: https://codeaibc.commandercity.org/mubashir418555/my-first-project/
